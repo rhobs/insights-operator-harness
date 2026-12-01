@@ -10,6 +10,9 @@ A structured workspace for the Insights Operator and all related components, agg
 | `projects/insights-runtime-extractor` | github.com/openshift/insights-runtime-extractor | Rust + Go |
 | `projects/deployment-validation-operator` | github.com/app-sre/deployment-validation-operator | Go |
 | `projects/release` | github.com/openshift/release | Prow/ci-operator config (YAML) |
+| `projects/origin` | github.com/openshift/origin | Go |
+
+`projects/origin` is the OpenShift `origin` repo, home of the `openshift-tests` binary and the OpenShift Tests Extension (OTE) framework (`pkg/test/extensions`, `docs/test_extensions.md`). It's where external test binaries — including insights-operator's own — get registered as OTE extensions.
 
 ## Getting started
 

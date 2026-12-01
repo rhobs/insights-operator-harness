@@ -59,6 +59,7 @@ https://gitlab.cee.redhat.com/ccx/deployment-validation-operator-tests
 | `projects/insights-runtime-extractor` | github.com/openshift/insights-runtime-extractor | Rust + Go |
 | `projects/deployment-validation-operator` | github.com/app-sre/deployment-validation-operator | Go |
 | `projects/release` | github.com/openshift/release | Prow/ci-operator config (YAML) |
+| `projects/origin` | github.com/openshift/origin | Go |
 
 Clone with submodules:
 ```bash
@@ -123,3 +124,5 @@ POD_NAMESPACE="deployment-validation-operator" WATCH_NAMESPACE="" \
 **deployment-validation-operator** (from app-sre) runs kube-linter checks against cluster workloads and exposes failed checks as Prometheus gauges on port 8383. It does not mutate objects and has no CRDs. Insights Operator scrapes Services labeled `name=deployment-validation-operator` and stores the `deployment_validation_operator_` metrics at `config/dvo_metrics` in the archive. Workload names are replaced with UIDs when DVO runs in `openshift-deployment-validation-operator`.
 
 **release** (`projects/release`, a.k.a. `openshift/release`) is not a runtime component — it is the CI configuration monorepo. It defines the ci-operator/Prow test jobs that build, test, and gate the three components above (see [CI configuration](#ci-configuration)).
+
+**origin** (`projects/origin`, a.k.a. `openshift/origin`) is not a runtime component either — it's the source of the `openshift-tests` binary and the OpenShift Tests Extension (OTE) framework (see `pkg/test/extensions` and `docs/test_extensions.md` in that submodule). This is where external test binaries, including insights-operator's own, get registered as OTE extensions so they can run as part of the standard OpenShift e2e suite.
